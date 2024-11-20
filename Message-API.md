@@ -21,4 +21,21 @@ If a relevant word is recognized, the following JSON is returned:
 ```
 > `input_word` = The word that triggered the chat filter <br>
 > `matched_badword` = The word in the badword list that matches the input word.<br>
-> `distance` = The distance between the word entered and the word in the list. (0 = direct match) (INT)
+> `distance` = The distance between the word entered and the word in the list. (0 = direct match) (INT)#
+
+## Sample 
+
+```python
+import requests
+
+json = {"key": "Your API key", "message": "HI, my name is Red. This is a test."}
+response = requests.get("http://solyra.avocloud.net:1652/chatfilter", json=json)
+
+data = response.json()
+print(data)
+```
+Response:
+
+```json
+{}
+```
